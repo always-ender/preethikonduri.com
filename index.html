@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preethi Konduri</title>
+<meta name="description" content="Preethi Konduri is a software engineer who has worked on FaceTime at Apple and Stories at Instagram.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235B5BD6'/%3E%3Cstop offset='1' stop-color='%23F27C9B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E7EAF0;
+    --ink: #1C2230;
+    --muted: #677084;
+    --hi: #FFFFFF;
+    --lo: #C3C9D4;
+    --indigo: #5B5BD6;
+    --teal: #24A094;
+    --rose: #F27C9B;
+    --amber: #F0A43A;
+    --ff: "Figtree", "Avenir Next", system-ui, sans-serif;
+
+    --raise: 9px 9px 20px var(--lo), -9px -9px 20px var(--hi);
+    --raise-sm: 5px 5px 11px var(--lo), -5px -5px 11px var(--hi);
+    --raise-lg: 18px 18px 40px var(--lo), -18px -18px 40px var(--hi);
+    --press: inset 4px 4px 9px var(--lo), inset -4px -4px 9px var(--hi);
+    --press-sm: inset 2px 2px 5px var(--lo), inset -2px -2px 5px var(--hi);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--ff);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--indigo); outline-offset: 4px; border-radius: 6px; }
+
+  .wrap { width: min(1100px, 100% - 3rem); margin-inline: auto; }
+
+  /* Shared surfaces */
+  .raised { background: var(--bg); box-shadow: var(--raise); border-radius: 26px; }
+  .well { background: var(--bg); box-shadow: var(--press); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    min-height: 50px; padding: 0 1.5rem; border-radius: 999px; border: 0;
+    background: var(--bg); color: var(--ink); box-shadow: var(--raise-sm);
+    font: 600 1rem var(--ff); text-decoration: none; cursor: pointer;
+    transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .btn:hover { color: var(--indigo); }
+  .btn:active { box-shadow: var(--press-sm); transform: scale(0.98); }
+  .btn.primary { background: linear-gradient(135deg, var(--indigo), #7B6CF0); color: #fff; box-shadow: 6px 6px 16px rgba(91, 91, 214, 0.35), -6px -6px 14px var(--hi); }
+  .btn.primary:hover { color: #fff; filter: brightness(1.06); }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* Header */
+  header { padding-block: 1.1rem; position: sticky; top: 0; z-index: 10; background: rgba(231, 234, 240, 0.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: 0.7rem; font-weight: 600; text-decoration: none; }
+  .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; box-shadow: var(--raise-sm); background: var(--bg); }
+  .dot::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--indigo), var(--rose)); }
+  nav ul { list-style: none; display: flex; gap: 0.35rem; margin: 0; padding: 0.35rem; border-radius: 999px; background: var(--bg); box-shadow: var(--raise-sm); }
+  nav a { display: block; padding: 0.45rem 1rem; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.95rem; transition: box-shadow 0.2s, color 0.2s; }
+  nav a:hover { color: var(--ink); box-shadow: var(--press-sm); }
+
+  /* Hero */
+  .hero { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 340px; gap: clamp(2rem, 7vw, 6rem); align-items: center; }
+  .avatar {
+    width: 104px; height: 104px; border-radius: 50%; padding: 7px;
+    box-shadow: var(--raise); background: var(--bg); margin-bottom: 2rem; position: relative;
+  }
+  .avatar .ring { width: 100%; height: 100%; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, var(--amber), var(--rose), var(--indigo), var(--teal), var(--amber)); }
+  .avatar .face { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--bg); border: 3px solid var(--bg); display: grid; place-items: center; font-weight: 600; font-size: 1.6rem; letter-spacing: -0.02em; color: var(--ink); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.45); transform-origin: 50% 30%; }
+  h1 { font-size: clamp(2.9rem, 6.8vw, 5rem); font-weight: 300; line-height: 1; letter-spacing: -0.04em; margin: 0 0 1.25rem; }
+  h1 b { font-weight: 600; display: block; }
+  .lede { font-size: 1.25rem; line-height: 1.5; color: var(--muted); max-width: 32ch; margin: 0 0 2rem; }
+  .lede strong { color: var(--ink); font-weight: 500; }
+  .glance { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.35rem; padding: 0; border: 0; background: none; font: inherit; color: var(--indigo); font-weight: 500; cursor: pointer; text-align: left; }
+  .glance .arr { display: inline-block; transition: transform 0.25s ease; }
+  .glance:hover .arr { transform: translateX(4px); }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+  /* Story card */
+  .phone { padding: 12px; border-radius: 38px; box-shadow: var(--raise-lg); background: var(--bg); transition: transform 0.25s ease-out; transform-style: preserve-3d; }
+  .story { position: relative; aspect-ratio: 9 / 16; width: 100%; border-radius: 28px; overflow: hidden; color: #fff; user-select: none; background: var(--ink); }
+  .bars { position: absolute; inset: 12px 12px auto; display: flex; gap: 4px; z-index: 4; }
+  .bars span { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.3); overflow: hidden; }
+  .bars i { display: block; height: 100%; width: 0; background: #fff; }
+  .story-top { position: absolute; top: 24px; left: 12px; right: 8px; z-index: 4; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; font-weight: 600; }
+  .story-top .who { display: flex; align-items: center; gap: 0.5rem; }
+  .story-top .mini { width: 28px; height: 28px; border-radius: 50%; padding: 2px; background: conic-gradient(from 200deg, var(--amber), var(--rose), var(--indigo), var(--amber)); }
+  .story-top .mini span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #fff; color: var(--ink); font-size: 0.6rem; font-weight: 700; border: 2px solid #fff; overflow: hidden; }
+  .story-top .mini img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.45); transform-origin: 50% 30%; }
+  .pause { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: rgba(255,255,255,0.85); cursor: pointer; display: grid; place-items: center; }
+  .pause svg { width: 12px; height: 12px; fill: currentColor; }
+
+  .slide { position: absolute; inset: 0; padding: 1.4rem; display: flex; flex-direction: column; justify-content: flex-end; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s; overflow: hidden; }
+  .slide.on { opacity: 1; visibility: visible; transition: opacity 0.45s ease; }
+  .slide p { margin: 0; position: relative; z-index: 2; }
+  .slide .k { font-size: 0.85rem; font-weight: 600; opacity: 0.8; margin-bottom: 0.4rem; }
+  .slide .t { font-size: 1.55rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
+  .slide .art { position: absolute; inset: 0; z-index: 1; }
+  .slide.on .art > * { animation: drift 6s ease-out both; }
+  @keyframes drift { from { transform: scale(1.08) translateY(6px); } to { transform: scale(1) translateY(0); } }
+
+  .sl1 { background: radial-gradient(120% 70% at 80% 0%, #4B3FC9 0%, transparent 60%), linear-gradient(170deg, #1E2340 0%, #11142A 100%); }
+  .sl1 .art { padding: 4.4rem 0.9rem 0; }
+  .slide.on .art > .editor { animation: none; }
+  .editor { border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); overflow: hidden; }
+  .editor-bar { display: flex; align-items: center; gap: 5px; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .editor-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+  .editor-bar span { margin-left: 6px; font-size: 0.7rem; color: rgba(255,255,255,0.55); }
+  #code { margin: 0; padding: 12px 12px 14px; min-height: 13.5em; font: 500 0.74rem/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: #E6E8F2; white-space: pre; }
+  #code .kw { color: #FF7AB6; } #code .ty { color: #7FD1FF; } #code .pr { color: #B9A8FF; } #code .en { color: #FFC56E; } #code .cm { color: #7D86A8; }
+  #code .cur { display: inline-block; width: 0.55em; height: 1.1em; vertical-align: -0.2em; background: #FFC56E; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .sl2 { background: linear-gradient(165deg, #2FC4A8 0%, #1C8E85 55%, #145E66 100%); }
+  .sl2 .art { padding: 4.6rem 1.1rem 40%; }
+  .sl2 .call { height: 100%; border-radius: 18px; background: rgba(255,255,255,0.14); position: relative; display: grid; place-items: center; }
+  .sl2 .call::before { content: ""; width: 44%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,0.22); box-shadow: 0 0 0 14px rgba(255,255,255,0.07), 0 0 0 30px rgba(255,255,255,0.04); }
+  .sl2 .pip { position: absolute; right: 10px; bottom: 10px; width: 30%; aspect-ratio: 3/4; border-radius: 12px; background: rgba(255,255,255,0.32); }
+  .sl2 .btns { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); display: flex; gap: 10px; }
+  .sl2 .btns i { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+  .sl2 .btns i:last-child { background: #FF5B5B; }
+
+  .sl3 { background: linear-gradient(200deg, #FFB45E 0%, #F27C9B 50%, #B24FD1 100%); }
+  .sl3 .art { padding: 5rem 1.4rem 0; display: flex; gap: 12px; align-items: flex-start; }
+  .sl3 .ring { width: 56px; flex: none; aspect-ratio: 1; border-radius: 50%; padding: 3px; background: conic-gradient(#fff, rgba(255,255,255,0.4), #fff); }
+  .sl3 .ring::after { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: rgba(255,255,255,0.25); border: 3px solid #E9768F; }
+  .sl3 .ring.seen { background: rgba(255,255,255,0.35); }
+
+  .sl4 { background: linear-gradient(170deg, #2A3146 0%, #141821 70%); }
+  .sl4 .art { display: flex; justify-content: center; gap: 10px; padding-top: 4.4rem; }
+  .sl4 .art img { width: 46%; height: auto; border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); align-self: flex-start; }
+  .sl4 .art img + img { margin-top: 2.2rem; }
+  .sl4::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, #141821 62%); z-index: 1; }
+
+  .tap { position: absolute; top: 0; bottom: 0; z-index: 3; border: 0; padding: 0; background: transparent; cursor: pointer; }
+  .tap.prev { left: 0; width: 35%; }
+  .tap.next { right: 0; width: 65%; }
+  .tap:focus-visible { outline-color: #fff; outline-offset: -5px; }
+
+  /* Sections */
+  section.s { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
+  .sec-head p { margin: 0; color: var(--muted); max-width: 46ch; }
+
+  /* Work cards */
+  .work { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .work > li { padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .work > li:hover { transform: translateY(-4px); box-shadow: 14px 14px 30px var(--lo), -14px -14px 30px var(--hi); }
+  .work .top, .feature .top { display: flex; align-items: center; gap: 1rem; }
+  .logo { width: 64px; height: 64px; flex: none; border-radius: 18px; display: grid; place-items: center; }
+  .logo img { width: 28px; height: 28px; }
+  .logo.app img { width: 44px; height: 44px; border-radius: 11px; }
+  .work h3, .projects .feature h3, .feature h3 { margin: 0; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+  .work .team, .feature .team { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.95rem; display: flex; align-items: center; gap: 0.45rem; }
+  .work .team img, .feature .team img { width: 15px; height: 15px; opacity: 0.75; }
+  .work p.d, .feature p.d { margin: 0; color: var(--muted); }
+  .tag { align-self: flex-start; font-size: 0.85rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 999px; box-shadow: var(--press-sm); }
+  .tag i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 0.45rem; vertical-align: 0.1em; }
+  .icons { display: flex; gap: 0.75rem; margin-top: auto; }
+  .icons img { width: 46px; height: 46px; border-radius: 12px; box-shadow: var(--raise-sm); }
+  .work a.more, .feature a.more { margin-top: auto; align-self: flex-start; font-weight: 600; font-size: 0.95rem; color: var(--indigo); text-decoration: none; }
+  .work a.more:hover, .feature a.more:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .work .foot, .feature .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+  .work .points { margin: 0; padding-left: 1.1rem; color: var(--ink); }
+  .work .points li { margin-bottom: 0.4rem; }
+  .work .points li::marker { color: var(--indigo); }
+  .work .chips { margin-top: auto; padding-top: 0.25rem; }
+
+  /* Projects */
+  .projects { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.75rem; }
+  .projects > li { grid-column: span 2; }
+  .feature .tag { margin-top: auto; }
+  .projects > li.feature { grid-column: span 3; padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem; }
+  .projects > li { padding: 1.5rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .projects > li:hover { transform: translateY(-4px); box-shadow: 14px 14px 30px var(--lo), -14px -14px 30px var(--hi); }
+  .glyph { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 1.1rem; }
+  .glyph svg { width: 26px; height: 26px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .projects h3 { margin: 0; font-size: 1.2rem; font-weight: 600; }
+  .projects .kind { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
+  .projects p.d { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+  /* Background */
+  .bg-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; }
+  .bg-grid > div { padding: 1.75rem; }
+  .bg-grid h3 { margin: 0 0 1rem; font-size: 1.05rem; font-weight: 600; }
+  .school { display: flex; gap: 1rem; align-items: center; }
+  .school .logo { color: #57068C; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.02em; }
+  .school p { margin: 0; }
+  .school .sub { color: var(--muted); font-size: 0.95rem; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .chips li { padding: 0.35rem 0.9rem; border-radius: 999px; box-shadow: var(--press-sm); font-size: 0.93rem; }
+  .bg-grid .group + .group { margin-top: 1.5rem; }
+
+  /* Contact */
+  .contact-card { padding: clamp(2rem, 5vw, 3.5rem); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+  .contact-card h2 { margin-bottom: 0.5rem; }
+  .contact-card p { margin: 0; color: var(--muted); font-size: 1.1rem; }
+  .contact-card .actions { justify-content: flex-end; }
+
+  footer { padding-block: 2.5rem 3rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .phone { max-width: 330px; }
+    .glance .arr { transform: rotate(90deg); }
+    .glance:hover .arr { transform: rotate(90deg) translateX(4px); }
+    .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .projects > li, .projects > li.feature { grid-column: auto; }
+    .projects > li.feature { grid-column: 1 / -1; }
+    .bg-grid, .contact-card { grid-template-columns: 1fr; }
+    .contact-card .actions { justify-content: flex-start; }
+  }
+  @media (max-width: 640px) {
+    header { position: static; }
+    .brand span.name { display: none; }
+    nav a { padding: 0.4rem 0.75rem; }
+    .work, .projects { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span><span class="name">Preethi Konduri</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="avatar"><div class="ring"><div class="face" data-photo>PK</div></div></div>
+        <h1>Preethi <b>Konduri</b></h1>
+        <p class="lede"><strong>Hello, I’m Preethi.</strong> I’m an engineer. <button class="glance" type="button" id="glance">See my experiences at a glance <span class="arr" aria-hidden="true">→</span></button></p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn" href="mailto:preethi.konduri11@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            Email me
+          </a>
+        </div>
+      </div>
+
+      <div class="phone" id="phone">
+        <div class="story" id="story" role="region" aria-roledescription="carousel" aria-label="A quick introduction">
+          <div class="bars" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+          <div class="story-top">
+            <span class="who"><span class="mini" aria-hidden="true"><span data-photo>PK</span></span>preethi</span>
+            <button class="pause" type="button" aria-label="Pause">
+              <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="2.5" height="10" rx="1"/><rect x="7.5" y="1" width="2.5" height="10" rx="1"/></svg>
+              <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true" hidden><path d="M3 1.4v9.2a.5.5 0 0 0 .8.4l7-4.6a.5.5 0 0 0 0-.8l-7-4.6a.5.5 0 0 0-.8.4z"/></svg>
+            </button>
+          </div>
+
+          <div class="slide sl1 on" aria-label="1 of 4">
+            <div class="art" aria-hidden="true">
+              <div class="editor">
+                <div class="editor-bar"><i></i><i></i><i></i><span>Preethi.swift</span></div>
+                <pre id="code"></pre>
+              </div>
+            </div>
+            <p class="k">Hello</p><p class="t">Tap through to see what I’ve built.</p>
+            <span class="sr-only">A Swift snippet describing Preethi: an engineer who shipped FaceTime and Instagram Stories, and is building the Celluloid Suite and Project ManyWays.</span>
+          </div>
+          <div class="slide sl2" aria-label="2 of 4">
+            <div class="art" aria-hidden="true"><div class="call"><div class="pip"></div><div class="btns"><i></i><i></i><i></i></div></div></div>
+            <p class="k">Apple</p><p class="t">FaceTime, so people can see each other.</p>
+          </div>
+          <div class="slide sl3" aria-label="3 of 4">
+            <div class="art" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring seen"></div><div class="ring"></div></div>
+            <p class="k">Instagram</p><p class="t">Stories, the posts that last a day. Like this one.</p>
+          </div>
+          <div class="slide sl4" aria-label="4 of 4">
+            <div class="art" aria-hidden="true">
+              <img src="assets/cel-iphone-editor.webp" alt="">
+              <img src="assets/frm-boards.webp" alt="">
+            </div>
+            <p class="k">TwinFlags</p><p class="t">Apps for filmmakers, and tools for kids who learn differently.</p>
+          </div>
+
+          <button class="tap prev" type="button" aria-label="Previous"></button>
+          <button class="tap next" type="button" aria-label="Next"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="work-h">Work</h2>
+        <p>Calling and sharing features that people use every day.</p>
+      </div>
+      <ul class="work">
+        <li class="raised">
+          <div class="top">
+            <div class="logo well"><img src="assets/apple.svg" alt="Apple"></div>
+            <div><h3>FaceTime</h3><p class="team">Software Engineer at Apple</p></div>
+          </div>
+          <p class="d">Apple’s video and audio calling, on the team that also builds Phone and SharePlay.</p>
+          <ul class="points">
+            <li>Built and maintained FaceTime features for iOS, iPadOS and macOS in Swift and Objective-C.</li>
+            <li>Worked across the calling stack, from the call interface down to the frameworks that connect calls.</li>
+            <li>Wrote tests for every change and fixed issues ahead of each software release.</li>
+            <li>Worked closely with design, QA and other engineering teams across Apple.</li>
+          </ul>
+          <ul class="chips"><li>Swift</li><li>Objective-C</li><li>iOS</li><li>macOS</li></ul>
+        </li>
+        <li class="raised">
+          <div class="top">
+            <div class="logo well"><img src="assets/meta.svg" alt="Meta"></div>
+            <div><h3>Instagram Stories</h3><p class="team"><img src="assets/instagram.svg" alt="">Software Engineer at Meta</p></div>
+          </div>
+          <p class="d">Full-screen photos and videos that last a day, shared by hundreds of millions of people.</p>
+          <ul class="points">
+            <li>Built and shipped features for how people create, share and watch Stories.</li>
+            <li>Ran A/B tests and used the results to decide what launched.</li>
+            <li>Improved the speed and reliability of Stories in the Instagram app.</li>
+            <li>Worked with product managers, designers and data scientists from idea to launch.</li>
+          </ul>
+          <ul class="chips"><li>Mobile</li><li>A/B testing</li><li>Product engineering</li></ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="s" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="projects-h">Projects</h2><p>Apps for filmmakers and classrooms, and apps I built on my own.</p></div>
+      <ul class="projects">
+        <li class="raised feature">
+          <div class="top">
+            <div class="logo well app"><img src="assets/cel-icon-triv.webp" alt="Celluloid app icon"></div>
+            <div><h3>The Celluloid Suite</h3><p class="team"><img src="assets/twinflags.svg" alt="">TwinFlags</p></div>
+          </div>
+          <p class="d">Apps for filmmakers. Screenwriting formats a screenplay as you type. Frame handles storyboards and shot lists, and Slate plans the shoot.</p>
+          <div class="foot">
+            <div class="icons" aria-label="Apps in the suite">
+              <img src="assets/cel-icon-triv.webp" alt="Celluloid: Screenwriting">
+              <img src="assets/frm-icon-indigo.webp" alt="Frame">
+              <img src="assets/slt-icon-amber.webp" alt="Slate">
+            </div>
+            <a class="more" href="https://twinflags.com">twinflags.com</a>
+          </div>
+        </li>
+        <li class="raised feature">
+          <div class="top">
+            <div class="logo well">
+              <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="none" stroke-width="2.6" stroke-linecap="round">
+                <path d="M6 24c4-8 8-12 10-16" stroke="#5B5BD6"/><path d="M16 26c0-6 0-12 0-18" stroke="#24A094"/><path d="M26 24c-4-8-8-12-10-16" stroke="#F27C9B"/><circle cx="16" cy="6" r="2.6" fill="#F0A43A" stroke="none"/>
+              </svg>
+            </div>
+            <div><h3>Project ManyWays</h3><p class="team"><img src="assets/twinflags.svg" alt="">TwinFlags</p></div>
+          </div>
+          <p class="d">A nonprofit initiative making accessible games and classroom tools for children with intellectual and developmental disabilities.</p>
+          <span class="tag"><i style="background: var(--amber)"></i>Accessibility</span>
+        </li>
+        <li class="raised">
+          <div class="glyph well"><svg viewBox="0 0 24 24" stroke="#24A094"><path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.5 4.5 0 0 0 7 18z"/></svg></div>
+          <p class="kind">iOS</p><h3>Nymbus</h3><p class="d">Find and save relaxing nature sounds.</p>
+        </li>
+        <li class="raised">
+          <div class="glyph well"><svg viewBox="0 0 24 24" stroke="#5B5BD6"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5"/></svg></div>
+          <p class="kind">iOS</p><h3>AdventAR</h3><p class="d">An augmented reality gallery of 3D animals I modeled in Blender.</p>
+        </li>
+        <li class="raised">
+          <div class="glyph well"><svg viewBox="0 0 24 24" stroke="#F27C9B"><path d="M4 9 5.5 4h13L20 9M4 9h16M4 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 2 3s2-1.3 2-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 12v8h14v-8M10 20v-4h4v4"/></svg></div>
+          <p class="kind">Web and iOS</p><h3>Vidi</h3><p class="d">A social platform for street vendors.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="about-h">Background</h2></div>
+      <div class="bg-grid">
+        <div class="raised">
+          <h3>Education</h3>
+          <div class="school">
+            <div class="logo well">NYU</div>
+            <div><p>New York University</p><p class="sub">BS in Computer Science, minor in Cybersecurity, 2022</p></div>
+          </div>
+          <div class="group" style="margin-top:1.5rem">
+            <h3>Speaks</h3>
+            <ul class="chips"><li>English</li><li>Telugu</li><li>Spanish</li></ul>
+          </div>
+        </div>
+        <div class="raised">
+          <div class="group">
+            <h3>Code</h3>
+            <ul class="chips"><li>Swift</li><li>SwiftUI</li><li>Python</li><li>JavaScript</li><li>Node.js</li><li>Java</li><li>C++</li></ul>
+          </div>
+          <div class="group">
+            <h3>Tools</h3>
+            <ul class="chips"><li>AWS</li><li>Firebase</li><li>MongoDB</li><li>AVFoundation</li><li>Blender</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact-card raised">
+        <div>
+          <h2 id="contact-h">Let’s talk.</h2>
+          <p>preethi.konduri11@gmail.com</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:preethi.konduri11@gmail.com">Email me</a>
+          <a class="btn" href="https://github.com/pkonduri03">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/preethi-k-351191104/">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 8.6h3.4V21H3.3zM9 8.6h3.3v1.7h.05c.46-.87 1.6-1.8 3.3-1.8 3.5 0 4.15 2.3 4.15 5.3V21h-3.4v-6.4c0-1.5 0-3.5-2.1-3.5s-2.45 1.65-2.45 3.4V21H9z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Preethi Konduri</footer>
+
+<script>
+(() => {
+  /* Photo: drop a picture at assets/preethi.jpg and it replaces the initials everywhere. */
+  const photo = new Image();
+  photo.onload = () => document.querySelectorAll('[data-photo]').forEach(el => {
+    el.textContent = '';
+    const img = photo.cloneNode(); img.alt = ''; el.appendChild(img);
+  });
+  photo.src = 'assets/preethi.jpg';
+
+  const story = document.getElementById('story');
+  const phone = document.getElementById('phone');
+  const slides = [...story.querySelectorAll('.slide')];
+  const fills = [...story.querySelectorAll('.bars i')];
+  const btn = story.querySelector('.pause');
+  const iPause = btn.querySelector('.i-pause'), iPlay = btn.querySelector('.i-play');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DURATIONS = [7500, 4500, 4500, 4500];
+  const CODE = [
+    ['cm', '// hello, world\n'],
+    ['kw', 'let'], ['', ' preethi = '], ['ty', 'Engineer'], ['', '(\n'],
+    ['pr', '  shipped'], ['', ': ['], ['en', '.faceTime'], ['', ',\n            '], ['en', '.instagramStories'], ['', '],\n'],
+    ['pr', '  building'], ['', ': ['], ['en', '.celluloid'], ['', ', '], ['en', '.manyWays'], ['', '],\n'],
+    ['pr', '  studied'], ['', ': '], ['en', '.computerScience'], ['', '(at: '], ['en', '.nyu'], ['', ')\n'],
+    ['', ')\n\n'],
+    ['ty', 'preethi'], ['', '.'], ['pr', 'sayHi'], ['', '()']
+  ];
+  const codeEl = document.getElementById('code');
+  const TOTAL = CODE.reduce((n, [, t]) => n + t.length, 0);
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let typed = -1;
+  const typeCode = chars => {
+    if (chars === typed) return; typed = chars;
+    let left = chars, html = '';
+    for (const [cls, text] of CODE) {
+      if (left <= 0) break;
+      const part = esc(text.slice(0, left)); left -= text.length;
+      html += cls ? `<span class="${cls}">${part}</span>` : part;
+    }
+    codeEl.innerHTML = html + '<span class="cur"></span>';
+  };
+  let index = 0, elapsed = 0, last = null, hold = false, paused = reduce;
+
+  const paint = () => {
+    const p = Math.min(elapsed / DURATIONS[index], 1);
+    if (index === 0) typeCode(paused && elapsed === 0 ? TOTAL : Math.min(TOTAL, Math.floor(elapsed / 30)));
+    fills.forEach((f, n) => f.style.width = n < index ? '100%' : n === index ? p * 100 + '%' : '0%');
+  };
+  const show = i => {
+    index = (i + slides.length) % slides.length; elapsed = 0; typed = -1;
+    slides.forEach((s, n) => { s.classList.toggle('on', n === index); s.setAttribute('aria-hidden', n !== index); });
+    paint();
+  };
+  const setPaused = v => { paused = v; btn.setAttribute('aria-label', v ? 'Play' : 'Pause'); iPause.hidden = v; iPlay.hidden = !v; };
+  const tick = t => {
+    if (last !== null && !paused && !hold && !document.hidden) {
+      elapsed += t - last;
+      elapsed >= DURATIONS[index] ? show(index + 1) : paint();
+    }
+    last = t; requestAnimationFrame(tick);
+  };
+
+  story.querySelector('.next').addEventListener('click', () => show(index + 1));
+  story.querySelector('.prev').addEventListener('click', () => show(index - 1));
+  btn.addEventListener('click', () => setPaused(!paused));
+  story.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold = true; });
+  story.addEventListener('pointerleave', () => hold = false);
+  story.addEventListener('focusin', () => hold = true);
+  story.addEventListener('focusout', () => hold = false);
+  story.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { show(index + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { show(index - 1); e.preventDefault(); }
+  });
+
+  /* Gentle tilt toward the pointer */
+  if (!reduce) {
+    phone.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = phone.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      phone.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+    });
+    phone.addEventListener('pointerleave', () => phone.style.transform = '');
+  }
+
+  document.getElementById('glance').addEventListener('click', () => {
+    show(0); setPaused(false);
+    phone.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  setPaused(paused); show(0); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
