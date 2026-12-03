@@ -29,7 +29,7 @@
     --press-sm: inset 2px 2px 5px var(--lo), inset -2px -2px 5px var(--hi);
   }
 
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
 
@@ -137,10 +137,15 @@
   .sl2 .btns i:last-child { background: #FF5B5B; }
 
   .sl3 { background: linear-gradient(200deg, #FFB45E 0%, #F27C9B 50%, #B24FD1 100%); }
-  .sl3 .art { padding: 5rem 1.4rem 0; display: flex; gap: 12px; align-items: flex-start; }
-  .sl3 .ring { width: 56px; flex: none; aspect-ratio: 1; border-radius: 50%; padding: 3px; background: conic-gradient(#fff, rgba(255,255,255,0.4), #fff); }
-  .sl3 .ring::after { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: rgba(255,255,255,0.25); border: 3px solid #E9768F; }
-  .sl3 .ring.seen { background: rgba(255,255,255,0.35); }
+  .sl3 .art { padding: 5rem 1.4rem 0; display: flex; gap: 10px; align-items: flex-start; }
+  .sl3 .ring { flex: 0 1 56px; min-width: 0; aspect-ratio: 1; border-radius: 50%; border: 2.5px solid #fff; padding: 3px; }
+  .sl3 .ring::after { content: ""; display: block; box-sizing: border-box; width: 100%; height: 100%; border-radius: 50%; background: rgba(255,255,255,0.32); }
+  .sl3 .ring.seen { border-color: rgba(255,255,255,0.45); }
+  .slide.sl3.on .art > * { animation: ringIn 0.5s ease-out both; }
+  .slide.sl3.on .art > :nth-child(2) { animation-delay: 0.08s; }
+  .slide.sl3.on .art > :nth-child(3) { animation-delay: 0.16s; }
+  .slide.sl3.on .art > :nth-child(4) { animation-delay: 0.24s; }
+  @keyframes ringIn { from { opacity: 0; } to { opacity: 1; } }
 
   .sl4 { background: linear-gradient(170deg, #2A3146 0%, #141821 70%); }
   .sl4 .art { display: flex; justify-content: center; gap: 10px; padding-top: 4.4rem; }
